@@ -6,11 +6,8 @@ import { StoreContext } from "../../context/StoreContext";
 
 const Menubar = () => {
   const [active, setActive] = useState("home");
-  const { quantities, token, setToken, setQuantities } =
-    useContext(StoreContext);
-  const uniqueItemsInCart = Object.values(quantities).filter(
-    (qty) => qty > 0
-  ).length;
+  const { quantities, token, setToken, setQuantities } = useContext(StoreContext);
+  const uniqueItemsInCart = Object.values(quantities).filter((qty) => qty > 0).length;
   const navigate = useNavigate();
 
   const logout = () => {
@@ -24,11 +21,11 @@ const Menubar = () => {
       <div className="container">
         <Link to="/">
           <img
-            src={assets.logo}
+            src={assets.logo4}
             alt=""
             className="mx-4"
-            height={48}
-            width={48}
+            height={46}
+            width={65}
           />
         </Link>
         <button
@@ -38,44 +35,34 @@ const Menubar = () => {
           data-bs-target="#navbarSupportedContent"
           aria-controls="navbarSupportedContent"
           aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
+          aria-label="Toggle navigation">
           <span className="navbar-toggler-icon"></span>
         </button>
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
+        <div
+          className="collapse navbar-collapse"
+          id="navbarSupportedContent">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
               <Link
-                className={
-                  active === "home" ? "nav-link fw-bold active" : "nav-link"
-                }
+                className={active === "home" ? "nav-link fw-bold active" : "nav-link"}
                 to="/"
-                onClick={() => setActive("home")}
-              >
+                onClick={() => setActive("home")}>
                 Home
               </Link>
             </li>
             <li className="nav-item">
               <Link
-                className={
-                  active === "explore" ? "nav-link fw-bold active" : "nav-link"
-                }
+                className={active === "explore" ? "nav-link fw-bold active" : "nav-link"}
                 to="/explore"
-                onClick={() => setActive("explore")}
-              >
+                onClick={() => setActive("explore")}>
                 Explore
               </Link>
             </li>
             <li className="nav-item">
               <Link
-                className={
-                  active === "contact-us"
-                    ? "nav-link fw-bold active"
-                    : "nav-link"
-                }
+                className={active === "contact-us" ? "nav-link fw-bold active" : "nav-link"}
                 to="/contact"
-                onClick={() => setActive("contact-us")}
-              >
+                onClick={() => setActive("contact-us")}>
                 Contact us
               </Link>
             </li>
@@ -84,29 +71,25 @@ const Menubar = () => {
             <Link to={`/cart`}>
               <div className="position-relative">
                 <img
-                  src={assets.cart}
+                  src={assets.cart1}
                   alt=""
-                  height={28}
-                  width={28}
+                  height={35}
+                  width={40}
                   className="position-relative"
                 />
-                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning">
-                  {uniqueItemsInCart}
-                </span>
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning">{uniqueItemsInCart}</span>
               </div>
             </Link>
             {!token ? (
               <>
                 <button
                   className="btn btn-outline-primary btn-sm"
-                  onClick={() => navigate("/login")}
-                >
+                  onClick={() => navigate("/login")}>
                   Login
                 </button>
                 <button
                   className="btn btn-outline-success btn-sm"
-                  onClick={() => navigate("/register")}
-                >
+                  onClick={() => navigate("/register")}>
                   Register
                 </button>
               </>
@@ -116,12 +99,11 @@ const Menubar = () => {
                   href="#"
                   className="d-block link-body-emphasis text-decoration-none dropdown-toggle"
                   data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
+                  aria-expanded="false">
                   <img
                     src={assets.profile}
                     alt=""
-                    width={32}
+                    width={35}
                     height={32}
                     className="rounded-circle"
                   />
@@ -129,11 +111,12 @@ const Menubar = () => {
                 <ul className="dropdown-menu text-small">
                   <li
                     className="dropdown-item"
-                    onClick={() => navigate("/myorders")}
-                  >
+                    onClick={() => navigate("/myorders")}>
                     Orders
                   </li>
-                  <li className="dropdown-item" onClick={logout}>
+                  <li
+                    className="dropdown-item"
+                    onClick={logout}>
                     Logout
                   </li>
                 </ul>

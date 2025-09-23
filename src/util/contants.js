@@ -1,1 +1,1 @@
-export const RAZORPAY_KEY = "rzp_test_mJ2rkzsCtK3dLy";
+export const RAZORPAY_KEY = "rzp_test_RJ8AvdmCD0ya5R";

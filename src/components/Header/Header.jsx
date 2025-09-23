@@ -4,13 +4,13 @@ import "./Header.css";
 
 const Header = () => {
   return (
-    <div className="p-5 mb-4 bg-light rounded-3 mt-1 header">
+    <div className="p-10 mb-4 bg-light rounded-3 mt-1 header">
       <div className="container-fluid py-5">
-        <h1 className="display-5 fw-bold">Order your favorite food here</h1>
-        <p className="col-md-8 fs-4">
-          Discover the best food and drinks in Bengaluru
-        </p>
-        <Link to="/explore" className="btn btn-primary">
+        <h1 className="display-5 fw-bold typewriter">Order your favorite food here</h1>
+        <p className="col-md-20 fs-4 header-subtitle">Discover the best food and drinks in Pune</p>
+        <Link
+          to="/explore"
+          className="btn btn-primary">
           Explore
         </Link>
       </div>

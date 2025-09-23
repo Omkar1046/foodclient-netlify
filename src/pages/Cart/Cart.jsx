@@ -6,78 +6,69 @@ import { calculateCartTotals } from "../../util/cartUtils";
 
 const Cart = () => {
   const navigate = useNavigate();
-  const { foodList, increaseQty, decreaseQty, quantities, removeFromCart } =
-    useContext(StoreContext);
-  //cart items
+  const { foodList, increaseQty, decreaseQty, quantities, removeFromCart } = useContext(StoreContext);
+
+  // cart items
   const cartItems = foodList.filter((food) => quantities[food.id] > 0);
 
-  //calcualtiong
-  const { subtotal, shipping, tax, total } = calculateCartTotals(
-    cartItems,
-    quantities
-  );
+  // totals
+  const { subtotal, shipping, tax, total } = calculateCartTotals(cartItems, quantities);
 
   return (
-    <div className="container py-5">
-      <h1 className="mb-5">Your Shopping Cart</h1>
+    <div className="container py-5 cart-page">
+      <h1 className="mb-5 text-center fw-bold">Your Food Cart</h1>
       <div className="row">
+        {/* Left - Cart Items */}
         <div className="col-lg-8">
           {cartItems.length === 0 ? (
-            <p>Your cart is empty.</p>
+            <p className="empty-cart text-muted">Your cart is empty.</p>
           ) : (
-            <div className="card mb-4">
+            <div className="card cart-items-card mb-4 shadow-sm">
               <div className="card-body">
                 {cartItems.map((food) => (
-                  <div key={food.id} className="row cart-item mb-3">
-                    <div className="col-md-3">
+                  <div
+                    key={food.id}
+                    className="row cart-item align-items-center mb-3">
+                    <div className="col-md-3 text-center">
                       <img
                         src={food.imageUrl}
                         alt={food.name}
-                        className="img-fluid rounded"
-                        width={100}
+                        className="img-fluid rounded cart-item-img"
                       />
                     </div>
                     <div className="col-md-5">
-                      <h5 className="card-title">{food.name}</h5>
-                      <p className="text-muted">Category: {food.category}</p>
+                      <h5 className="fw-bold">{food.name}</h5>
+                      <p className="text-muted small mb-0">Category: {food.category}</p>
                     </div>
-                    <div className="col-md-2">
-                      <div className="input-group">
+                    <div className="col-md-2 text-center">
+                      <div className="quantity-control d-flex align-items-center justify-content-center">
                         <button
-                          className="btn btn-outline-secondary btn-sm"
-                          type="button"
-                          onClick={() => decreaseQty(food.id)}
-                        >
+                          className="btn btn-sm btn-outline-danger"
+                          onClick={() => decreaseQty(food.id)}>
                           -
                         </button>
                         <input
-                          style={{ maxWidth: "100px" }}
                           type="text"
-                          className="form-control  form-control-sm text-center quantity-input"
+                          className="form-control form-control-sm text-center mx-1 quantity-input"
                           value={quantities[food.id]}
                           readOnly
                         />
                         <button
-                          className="btn btn-outline-secondary btn-sm"
-                          type="button"
-                          onClick={() => increaseQty(food.id)}
-                        >
+                          className="btn btn-sm btn-outline-success"
+                          onClick={() => increaseQty(food.id)}>
                           +
                         </button>
                       </div>
                     </div>
                     <div className="col-md-2 text-end">
-                      <p className="fw-bold">
-                        &#8377;{(food.price * quantities[food.id]).toFixed(2)}
-                      </p>
+                      <p className="fw-bold text-primary mb-1">₹{(food.price * quantities[food.id]).toFixed(2)}</p>
                       <button
-                        className="btn btn-sm btn-outline-danger"
-                        onClick={() => removeFromCart(food.id)}
-                      >
+                        className="btn btn-sm btn-outline-danger remove-btn"
+                        onClick={() => removeFromCart(food.id)}>
                         <i className="bi bi-trash"></i>
                       </button>
                     </div>
-                    <hr />
+                    <hr className="mt-3" />
                   </div>
                 ))}
               </div>
@@ -85,39 +76,40 @@ const Cart = () => {
           )}
 
           <div className="text-start mb-4">
-            <Link to="/" className="btn btn-outline-primary">
+            <Link
+              to="/"
+              className="btn btn-outline-primary continue-btn">
               <i className="bi bi-arrow-left me-2"></i>Continue Shopping
             </Link>
           </div>
         </div>
+
+        {/* Right - Order Summary */}
         <div className="col-lg-4">
-          <div className="card cart-summary">
+          <div className="card cart-summary shadow-sm">
             <div className="card-body">
-              <h5 className="card-title mb-4">Order Summary</h5>
+              <h5 className="card-title mb-4 fw-bold">Order Summary</h5>
               <div className="d-flex justify-content-between mb-3">
                 <span>Subtotal</span>
-                <span>&#8377;{subtotal.toFixed(2)}</span>
+                <span>₹{subtotal.toFixed(2)}</span>
               </div>
               <div className="d-flex justify-content-between mb-3">
                 <span>Shipping</span>
-                <span>&#8377;{subtotal === 0 ? 0.0 : shipping.toFixed(2)}</span>
+                <span>₹{subtotal === 0 ? 0.0 : shipping.toFixed(2)}</span>
               </div>
               <div className="d-flex justify-content-between mb-3">
                 <span>Tax</span>
-                <span>&#8377;{tax.toFixed(2)}</span>
+                <span>₹{tax.toFixed(2)}</span>
               </div>
               <hr />
-              <div className="d-flex justify-content-between mb-4">
+              <div className="d-flex justify-content-between mb-4 total-row">
                 <strong>Total</strong>
-                <strong>
-                  &#8377;{subtotal === 0 ? 0.0 : total.toFixed(2)}
-                </strong>
+                <strong>₹{subtotal === 0 ? 0.0 : total.toFixed(2)}</strong>
               </div>
               <button
-                className="btn btn-primary w-100"
+                className="btn btn-primary w-100 checkout-btn"
                 disabled={cartItems.length === 0}
-                onClick={() => navigate("/order")}
-              >
+                onClick={() => navigate("/order")}>
                 Proceed to Checkout
               </button>
             </div>

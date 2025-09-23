@@ -1,3 +1,120 @@
-.table td {
-    vertical-align: middle;
+.my-orders-page {
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card */
+.orders-card {
+  border-radius: 12px;
+  border: none;
+  padding: 1rem;
+  background: #fff;
+}
+
+/* Table */
+.orders-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-card thead {
+  background: #f8f9fa;
+  border-bottom: 2px solid #eaeaea;
+}
+
+.orders-card thead th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  padding: 1rem;
+}
+
+.orders-card tbody tr {
+  transition: background 0.2s ease;
+}
+
+.orders-card tbody tr:hover {
+  background-color: #fef5f3;
+}
+
+/* Delivery image */
+.order-delivery-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Status badges */
+.status-badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge.preparing {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.delivered {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-badge.cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Refresh button */
+.refresh-btn {
+  border: none;
+  background: #ffeeba;
+  color: #856404;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.refresh-btn:hover {
+  background: #ffc107;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .orders-card table,
+  .orders-card thead,
+  .orders-card tbody,
+  .orders-card th,
+  .orders-card td,
+  .orders-card tr {
+    display: block;
+    width: 100%;
+  }
+
+  .orders-card thead {
+    display: none;
+  }
+
+  .orders-card tbody tr {
+    margin-bottom: 1rem;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+  }
+
+  .orders-card td {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .orders-card td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #555;
+  }
 }
